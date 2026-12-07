@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(100)
+  email     String    @db.VarChar(255)
+  password  String    @db.VarChar(255)
+  role      String    @default("USER") @db.VarChar(20)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamp(0)
+
+  @@index([email], map: "idx_users_email")
+  @@map("users")
+}
+
+model Event {
+  id            Int       @id @default(autoincrement())
+  title         String    @db.VarChar(100)
+  description   String?   @db.Text
+  date          DateTime  @db.DateTime(0)
+  location      String    @db.VarChar(255)
+  maxVolunteers Int       @map("max_volunteers")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+  deletedAt     DateTime? @map("deleted_at") @db.Timestamp(0)
+
+  eventVolunteers EventVolunteer[]
+
+  @@map("events")
+}
+
+model Volunteer {
+  id        Int       @id @default(autoincrement())
+  name      String    @db.VarChar(100)
+  email     String    @db.VarChar(255)
+  phone     String?   @db.VarChar(20)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+  deletedAt DateTime? @map("deleted_at") @db.Timestamp(0)
+
+  eventVolunteers EventVolunteer[]
+
+  @@index([email], map: "idx_volunteers_email")
+  @@map("volunteers")
+}
+
+model EventVolunteer {
+  eventId     Int      @map("event_id")
+  volunteerId Int      @map("volunteer_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  volunteer Volunteer @relation(fields: [volunteerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@id([eventId, volunteerId])
+  @@map("event_volunteers")
+}

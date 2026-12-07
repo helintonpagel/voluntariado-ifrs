@@ -1,0 +1,100 @@
+@baseUrl = http://localhost:3000
+
+### 1. Login como Administrador (200 OK)
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@ifrs.edu.br",
+  "password": "123456"
+}
+
+@adminToken = {{loginAdmin.response.body.token}}
+
+### 2. Login como Usuário Comum (200 OK)
+# @name loginUser
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "coordenador@ifrs.edu.br",
+  "password": "123456"
+}
+
+@userToken = {{loginUser.response.body.token}}
+
+### 3. Acessar /dashboard COM token (200 OK)
+GET {{baseUrl}}/dashboard
+Authorization: Bearer {{adminToken}}
+
+### 4. Acessar /dashboard SEM token (401 Unauthorized)
+GET {{baseUrl}}/dashboard
+
+### 5. Listar eventos (200 OK)
+GET {{baseUrl}}/events
+
+### 6. Criar evento como ADMIN (201 Created)
+# @name createEvent
+POST {{baseUrl}}/events
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Oficina de Inclusão Digital para Idosos",
+  "description": "Aulas práticas de uso seguro de smartphones.",
+  "date": "2027-05-15T14:00:00.000Z",
+  "location": "Laboratório 3 - Campus IFRS",
+  "maxVolunteers": 10
+}
+
+### 7. Tentar criar evento como USER comum (403 Forbidden)
+POST {{baseUrl}}/events
+Authorization: Bearer {{userToken}}
+Content-Type: application/json
+
+{
+  "title": "Evento Sem Permissão",
+  "date": "2027-05-20T10:00:00.000Z",
+  "location": "Auditório",
+  "maxVolunteers": 5
+}
+
+### 8. Listar voluntários (200 OK)
+GET {{baseUrl}}/volunteers
+
+### 9. Cadastrar novo voluntário (201 Created)
+# @name createVolunteer
+POST {{baseUrl}}/volunteers
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Fernanda Costa",
+  "email": "fernanda.costa@aluno.ifrs.edu.br",
+  "phone": "(54) 99666-7788"
+}
+
+@newVolunteerId = {{createVolunteer.response.body.id}}
+
+### 10. Inscrever voluntário no Evento 1 (201 Created)
+POST {{baseUrl}}/events/1/volunteers
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "volunteerId": {{newVolunteerId}}
+}
+
+### 11. Regra de negócio: tentar inscrever no Evento 3 lotado (400 Bad Request)
+POST {{baseUrl}}/events/3/volunteers
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "volunteerId": {{newVolunteerId}}
+}
+
+### 12. Remover inscrição do voluntário no Evento 1 (204 No Content)
+DELETE {{baseUrl}}/events/1/volunteers/{{newVolunteerId}}
+Authorization: Bearer {{adminToken}}
