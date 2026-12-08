@@ -40,14 +40,16 @@ export function DashboardPage() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <h1 className="text-2xl font-bold text-slate-800 mb-2">Painel de Controle</h1>
 
-      {error && <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded mb-6">{error}</div>}
+      {error && (
+        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded mb-6">{error}</div>
+      )}
 
       {dashboardInfo && (
         <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-8">
           <p className="text-emerald-900 font-medium">{dashboardInfo.message}</p>
           <p className="text-xs text-emerald-700 mt-1">
-            Sessão autenticada via JWT — E-mail: <strong>{dashboardInfo.user?.email}</strong> | Role:{" "}
-            <strong>{dashboardInfo.user?.role}</strong>
+            Sessão autenticada via JWT — E-mail: <strong>{dashboardInfo.user?.email}</strong> |
+            Role: <strong>{dashboardInfo.user?.role}</strong>
           </p>
         </div>
       )}
@@ -57,7 +59,9 @@ export function DashboardPage() {
           <div>
             <span className="text-sm font-medium text-slate-500 uppercase">Eventos Sociais</span>
             <p className="text-4xl font-bold text-slate-800 mt-2">{stats.eventsCount}</p>
-            <p className="text-sm text-slate-600 mt-1">Campanhas e mutirões ativos cadastrados no sistema.</p>
+            <p className="text-sm text-slate-600 mt-1">
+              Campanhas e mutirões ativos cadastrados no sistema.
+            </p>
           </div>
           <Link
             to="/events"
@@ -69,9 +73,13 @@ export function DashboardPage() {
 
         <div className="bg-white p-6 rounded-lg shadow-sm border border-slate-200 flex flex-col justify-between">
           <div>
-            <span className="text-sm font-medium text-slate-500 uppercase">Voluntários Inscritos</span>
+            <span className="text-sm font-medium text-slate-500 uppercase">
+              Voluntários Inscritos
+            </span>
             <p className="text-4xl font-bold text-slate-800 mt-2">{stats.volunteersCount}</p>
-            <p className="text-sm text-slate-600 mt-1">Participantes vinculados às ações de voluntariado do IFRS.</p>
+            <p className="text-sm text-slate-600 mt-1">
+              Participantes vinculados às ações de voluntariado do IFRS.
+            </p>
           </div>
           <Link
             to="/volunteers"

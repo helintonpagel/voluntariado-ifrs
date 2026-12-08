@@ -34,7 +34,7 @@ SET character_set_client = utf8mb4;
 CREATE TABLE `event_volunteers` (
   `event_id` int(11) NOT NULL,
   `volunteer_id` int(11) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3),
   PRIMARY KEY (`event_id`,`volunteer_id`),
   KEY `event_volunteers_volunteer_id_fkey` (`volunteer_id`),
   CONSTRAINT `event_volunteers_event_id_fkey` FOREIGN KEY (`event_id`) REFERENCES `events` (`id`) ON UPDATE CASCADE,
@@ -50,12 +50,12 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `event_volunteers` WRITE;
 ALTER TABLE `event_volunteers` DISABLE KEYS;
 INSERT INTO `event_volunteers` VALUES
-(1,1,'2026-12-08 00:41:22'),
-(1,2,'2026-12-08 00:41:22'),
-(2,1,'2026-12-08 00:41:22'),
-(2,3,'2026-12-08 00:41:22'),
-(3,4,'2026-12-08 00:41:22'),
-(3,5,'2026-12-08 00:41:22');
+(1,1,'2026-12-08 01:12:01.406'),
+(1,2,'2026-12-08 01:12:01.406'),
+(2,1,'2026-12-08 01:12:01.406'),
+(2,3,'2026-12-08 01:12:01.406'),
+(3,4,'2026-12-08 01:12:01.406'),
+(3,5,'2026-12-08 01:12:01.406');
 ALTER TABLE `event_volunteers` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
@@ -75,9 +75,9 @@ CREATE TABLE `events` (
   `date` datetime NOT NULL,
   `location` varchar(255) NOT NULL,
   `max_volunteers` int(11) NOT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL,
-  `deleted_at` timestamp NULL DEFAULT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updated_at` datetime(3) NOT NULL,
+  `deleted_at` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 SET character_set_client = @saved_cs_client;
@@ -90,9 +90,9 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `events` WRITE;
 ALTER TABLE `events` DISABLE KEYS;
 INSERT INTO `events` VALUES
-(1,'Campanha de Doação de Sangue IFRS','Ação em parceria com o Hemocentro regional para coleta e cadastro de doadores de medula.','2027-03-15 09:00:00','Ginásio de Esportes - Campus IFRS',30,'2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(2,'Arrecadação de Alimentos Solidária','Triagem e montagem de cestas básicas destinadas a famílias em situação de vulnerabilidade.','2027-04-10 13:30:00','Saguão do Bloco A - Campus IFRS',15,'2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(3,'Mutirão Ambiental na Trilha Ecológica','Limpeza, revitalização de placas e plantio de mudas nativas no entorno do campus.','2027-03-22 08:30:00','Área Verde / Estufa do Campus',2,'2026-12-08 00:41:21','2026-12-08 00:41:21',NULL);
+(1,'Campanha de Doação de Sangue IFRS','Ação em parceria com o Hemocentro regional para coleta e cadastro de doadores de medula.','2027-03-15 09:00:00','Ginásio de Esportes - Campus IFRS',30,'2026-12-08 01:12:01.023','2026-12-08 01:12:01.023',NULL),
+(2,'Arrecadação de Alimentos Solidária','Triagem e montagem de cestas básicas destinadas a famílias em situação de vulnerabilidade.','2027-04-10 13:30:00','Saguão do Bloco A - Campus IFRS',15,'2026-12-08 01:12:01.081','2026-12-08 01:12:01.081',NULL),
+(3,'Mutirão Ambiental na Trilha Ecológica','Limpeza, revitalização de placas e plantio de mudas nativas no entorno do campus.','2027-03-22 08:30:00','Área Verde / Estufa do Campus',2,'2026-12-08 01:12:01.142','2026-12-08 01:12:01.142',NULL);
 ALTER TABLE `events` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
@@ -111,9 +111,9 @@ CREATE TABLE `users` (
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
   `role` varchar(20) NOT NULL DEFAULT 'USER',
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL,
-  `deleted_at` timestamp NULL DEFAULT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updated_at` datetime(3) NOT NULL,
+  `deleted_at` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_users_email` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -127,8 +127,8 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `users` WRITE;
 ALTER TABLE `users` DISABLE KEYS;
 INSERT INTO `users` VALUES
-(1,'Administrador IFRS','admin@ifrs.edu.br','$2b$10$Qh2pUddZiD0pMPzacfJd4eToF5X/rMo2a.uC0wRlX4IBD9qcfnfA6','ADMIN','2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(2,'Coordenador de Extensão','coordenador@ifrs.edu.br','$2b$10$Qh2pUddZiD0pMPzacfJd4eToF5X/rMo2a.uC0wRlX4IBD9qcfnfA6','USER','2026-12-08 00:41:21','2026-12-08 00:41:21',NULL);
+(1,'Administrador IFRS','admin@ifrs.edu.br','$2b$10$gkLqLVjdWpw7Nv1oDVUPVOvfZwRKlF5nN8OfcWr7ian4jHVWQCUEq','ADMIN','2026-12-08 01:12:00.844','2026-12-08 01:12:00.844',NULL),
+(2,'Coordenador de Extensão','coordenador@ifrs.edu.br','$2b$10$gkLqLVjdWpw7Nv1oDVUPVOvfZwRKlF5nN8OfcWr7ian4jHVWQCUEq','USER','2026-12-08 01:12:00.939','2026-12-08 01:12:00.939',NULL);
 ALTER TABLE `users` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
@@ -146,9 +146,9 @@ CREATE TABLE `volunteers` (
   `name` varchar(100) NOT NULL,
   `email` varchar(255) NOT NULL,
   `phone` varchar(20) DEFAULT NULL,
-  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `updated_at` timestamp NOT NULL,
-  `deleted_at` timestamp NULL DEFAULT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT current_timestamp(3),
+  `updated_at` datetime(3) NOT NULL,
+  `deleted_at` datetime(3) DEFAULT NULL,
   PRIMARY KEY (`id`),
   KEY `idx_volunteers_email` (`email`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -162,11 +162,11 @@ SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
 LOCK TABLES `volunteers` WRITE;
 ALTER TABLE `volunteers` DISABLE KEYS;
 INSERT INTO `volunteers` VALUES
-(1,'Ana Clara Souza','ana.souza@aluno.ifrs.edu.br','(54) 99111-2233','2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(2,'Bruno Martins','bruno.martins@aluno.ifrs.edu.br','(54) 99222-3344','2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(3,'Carla Mendes','carla.mendes@aluno.ifrs.edu.br','(54) 99333-4455','2026-12-08 00:41:21','2026-12-08 00:41:21',NULL),
-(4,'Diego Ferreira','diego.ferreira@aluno.ifrs.edu.br','(54) 99444-5566','2026-12-08 00:41:22','2026-12-08 00:41:22',NULL),
-(5,'Eduarda Lima','eduarda.lima@aluno.ifrs.edu.br','(54) 99555-6677','2026-12-08 00:41:22','2026-12-08 00:41:22',NULL);
+(1,'Ana Clara Souza','ana.souza@aluno.ifrs.edu.br','(54) 99111-2233','2026-12-08 01:12:01.203','2026-12-08 01:12:01.203',NULL),
+(2,'Bruno Martins','bruno.martins@aluno.ifrs.edu.br','(54) 99222-3344','2026-12-08 01:12:01.237','2026-12-08 01:12:01.237',NULL),
+(3,'Carla Mendes','carla.mendes@aluno.ifrs.edu.br','(54) 99333-4455','2026-12-08 01:12:01.297','2026-12-08 01:12:01.297',NULL),
+(4,'Diego Ferreira','diego.ferreira@aluno.ifrs.edu.br','(54) 99444-5566','2026-12-08 01:12:01.347','2026-12-08 01:12:01.347',NULL),
+(5,'Eduarda Lima','eduarda.lima@aluno.ifrs.edu.br','(54) 99555-6677','2026-12-08 01:12:01.382','2026-12-08 01:12:01.382',NULL);
 ALTER TABLE `volunteers` ENABLE KEYS;
 UNLOCK TABLES;
 COMMIT;
@@ -181,4 +181,4 @@ SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS;
 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-12-07 18:41:42
+-- Dump completed on 2026-12-07 22:12:12

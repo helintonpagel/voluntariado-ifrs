@@ -34,7 +34,11 @@ export function LoginPage() {
           <p className="text-sm text-slate-500 mt-1">Sistema de Gerenciamento de Ações Sociais</p>
         </div>
 
-        {error && <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3 mb-4">{error}</div>}
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3 mb-4">
+            {error}
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

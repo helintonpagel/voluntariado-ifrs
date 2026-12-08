@@ -5,9 +5,9 @@ CREATE TABLE `users` (
     `email` VARCHAR(255) NOT NULL,
     `password` VARCHAR(255) NOT NULL,
     `role` VARCHAR(20) NOT NULL DEFAULT 'USER',
-    `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` TIMESTAMP(0) NOT NULL,
-    `deleted_at` TIMESTAMP(0) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+    `deleted_at` DATETIME(3) NULL,
 
     INDEX `idx_users_email`(`email`),
     PRIMARY KEY (`id`)
@@ -21,9 +21,9 @@ CREATE TABLE `events` (
     `date` DATETIME(0) NOT NULL,
     `location` VARCHAR(255) NOT NULL,
     `max_volunteers` INTEGER NOT NULL,
-    `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` TIMESTAMP(0) NOT NULL,
-    `deleted_at` TIMESTAMP(0) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+    `deleted_at` DATETIME(3) NULL,
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -34,9 +34,9 @@ CREATE TABLE `volunteers` (
     `name` VARCHAR(100) NOT NULL,
     `email` VARCHAR(255) NOT NULL,
     `phone` VARCHAR(20) NULL,
-    `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
-    `updated_at` TIMESTAMP(0) NOT NULL,
-    `deleted_at` TIMESTAMP(0) NULL,
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `updated_at` DATETIME(3) NOT NULL,
+    `deleted_at` DATETIME(3) NULL,
 
     INDEX `idx_volunteers_email`(`email`),
     PRIMARY KEY (`id`)
@@ -46,7 +46,7 @@ CREATE TABLE `volunteers` (
 CREATE TABLE `event_volunteers` (
     `event_id` INTEGER NOT NULL,
     `volunteer_id` INTEGER NOT NULL,
-    `created_at` TIMESTAMP(0) NOT NULL DEFAULT CURRENT_TIMESTAMP(0),
+    `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`event_id`, `volunteer_id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

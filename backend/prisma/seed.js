@@ -75,7 +75,8 @@ async function main() {
   // 2. Eventos sociais do IFRS
   const bloodDonation = await ensureEvent({
     title: "Campanha de Doação de Sangue IFRS",
-    description: "Ação em parceria com o Hemocentro regional para coleta e cadastro de doadores de medula.",
+    description:
+      "Ação em parceria com o Hemocentro regional para coleta e cadastro de doadores de medula.",
     date: new Date("2027-03-15T09:00:00.000Z"),
     location: "Ginásio de Esportes - Campus IFRS",
     maxVolunteers: 30,
@@ -83,7 +84,8 @@ async function main() {
 
   const foodDrive = await ensureEvent({
     title: "Arrecadação de Alimentos Solidária",
-    description: "Triagem e montagem de cestas básicas destinadas a famílias em situação de vulnerabilidade.",
+    description:
+      "Triagem e montagem de cestas básicas destinadas a famílias em situação de vulnerabilidade.",
     date: new Date("2027-04-10T13:30:00.000Z"),
     location: "Saguão do Bloco A - Campus IFRS",
     maxVolunteers: 15,
@@ -91,7 +93,8 @@ async function main() {
 
   const ecoCleanup = await ensureEvent({
     title: "Mutirão Ambiental na Trilha Ecológica",
-    description: "Limpeza, revitalização de placas e plantio de mudas nativas no entorno do campus.",
+    description:
+      "Limpeza, revitalização de placas e plantio de mudas nativas no entorno do campus.",
     date: new Date("2027-03-22T08:30:00.000Z"),
     location: "Área Verde / Estufa do Campus",
     maxVolunteers: 2,
