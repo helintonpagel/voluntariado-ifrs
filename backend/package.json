@@ -23,7 +23,9 @@
     "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
     "test:unit": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest tests/unit",
     "test:integration": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest tests/integration --runInBand",
-    "test:e2e": "node tests/e2e/app.e2e.js"
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/login.e2e.js tests/e2e/events.e2e.js",
+    "test:e2e:login": "node --test tests/e2e/login.e2e.js",
+    "test:e2e:events": "node --test tests/e2e/events.e2e.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

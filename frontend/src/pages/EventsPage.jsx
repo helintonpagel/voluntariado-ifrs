@@ -153,13 +153,19 @@ export function EventsPage() {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm p-4 rounded mb-6">
+        <div
+          data-testid="events-error"
+          className="bg-red-50 border border-red-200 text-red-700 text-sm p-4 rounded mb-6"
+        >
           {error}
         </div>
       )}
 
       {success && (
-        <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm p-4 rounded mb-6">
+        <div
+          data-testid="events-success"
+          className="bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm p-4 rounded mb-6"
+        >
           {success}
         </div>
       )}
@@ -184,6 +190,7 @@ export function EventsPage() {
               </label>
               <input
                 type="text"
+                data-testid="event-title-input"
                 required
                 value={formData.title}
                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
@@ -196,6 +203,7 @@ export function EventsPage() {
               <label className="block text-sm font-medium text-slate-700 mb-1">Data *</label>
               <input
                 type="date"
+                data-testid="event-date-input"
                 required
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
@@ -209,6 +217,7 @@ export function EventsPage() {
               </label>
               <input
                 type="number"
+                data-testid="event-max-volunteers-input"
                 min="1"
                 required
                 value={formData.maxVolunteers}
@@ -221,6 +230,7 @@ export function EventsPage() {
               <label className="block text-sm font-medium text-slate-700 mb-1">Local *</label>
               <input
                 type="text"
+                data-testid="event-location-input"
                 required
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
@@ -233,6 +243,7 @@ export function EventsPage() {
               <label className="block text-sm font-medium text-slate-700 mb-1">Descrição</label>
               <textarea
                 rows="2"
+                data-testid="event-description-input"
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
@@ -243,6 +254,7 @@ export function EventsPage() {
             <div className="md:col-span-2 flex gap-2">
               <button
                 type="submit"
+                data-testid="event-submit-button"
                 disabled={submitting}
                 className="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white text-sm font-semibold px-4 py-2 rounded transition-colors cursor-pointer"
               >
@@ -276,11 +288,17 @@ export function EventsPage() {
             return (
               <div
                 key={ev.id}
+                data-testid="event-card"
                 className="bg-white rounded-lg shadow-sm border border-slate-200 p-5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
-                    <h3 className="font-bold text-slate-800 text-base">{ev.title}</h3>
+                    <h3
+                      data-testid="event-card-title"
+                      className="font-bold text-slate-800 text-base"
+                    >
+                      {ev.title}
+                    </h3>
                     <span
                       className={`text-xs font-semibold px-2 py-1 rounded whitespace-nowrap ${
                         isFull ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-800"

@@ -35,7 +35,10 @@ export function LoginPage() {
         </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3 mb-4">
+          <div
+            data-testid="login-error"
+            className="bg-red-50 border border-red-200 text-red-700 text-sm rounded p-3 mb-4"
+          >
             {error}
           </div>
         )}
@@ -47,6 +50,7 @@ export function LoginPage() {
             </label>
             <input
               id="email"
+              data-testid="login-email-input"
               type="email"
               required
               value={email}
@@ -62,6 +66,7 @@ export function LoginPage() {
             </label>
             <input
               id="password"
+              data-testid="login-password-input"
               type="password"
               required
               value={password}
@@ -72,6 +77,7 @@ export function LoginPage() {
           </div>
 
           <button
+            data-testid="login-submit-button"
             type="submit"
             disabled={loading}
             className="w-full bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 text-white font-semibold py-2 px-4 rounded transition-colors cursor-pointer"
