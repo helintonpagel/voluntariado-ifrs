@@ -1,6 +1,6 @@
 # Sistema de Gerenciamento de Voluntariado — IFRS
 
-Aplicação web **monolítica** (back-end em Node.js/Express com Prisma ORM e MySQL + front-end em React) desenvolvida para a disciplina de **Desenvolvimento de Aplicações Corporativas** (IFRS). O sistema organiza ações sociais de voluntariado — como campanhas de doação de sangue, arrecadação de alimentos e mutirões ambientais — oferecendo gerenciamento completo de eventos, voluntários e inscrições (relação N:N), controle de vagas, autenticação/autorização JWT, logs estruturados e suíte de testes automatizados (unitários, integração e ponta a ponta).
+Sistema web para gerenciamento de eventos sociais, voluntários e inscrições, com controle de vagas, autenticação e autorização via JWT e logs estruturados.
 
 ---
 
